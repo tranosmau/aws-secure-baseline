@@ -1,0 +1,15 @@
+# Terraform working files
+.terraform/
+crash.log
+override.tf
+override.tf.json
+
+# Terraform state can contain sensitive data, so never commit it
+*.tfstate
+*.tfstate.*
+
+# Variable files may contain secrets
+*.tfvars
+
+# Windows
+Thumbs.db
