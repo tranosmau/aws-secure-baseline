@@ -1,6 +1,6 @@
 
 # Bring the existing password policy under Terraform's control
-
+#i also removed the import
 
 # The password policy, written as code
 resource "aws_iam_account_password_policy" "strict" {    #resource name your  choice
@@ -15,33 +15,9 @@ resource "aws_iam_account_password_policy" "strict" {    #resource name your  ch
 
 
 
-#Managing Groups in Terraform
+#Managing Groups in Terraform (also removed the imports)
 
 # --- One-time imports of the groups you made in the console ---
-import {
-  to = aws_iam_group.admins
-  id = "Admins"
-}
-import {
-  to = aws_iam_group_policy_attachment.admins_full_access
-  id = "Admins/arn:aws:iam::aws:policy/AdministratorAccess"
-}
-import {
-  to = aws_iam_group.readonly
-  id = "read_only"
-}
-import {
-  to = aws_iam_group_policy_attachment.readonly_access
-  id = "read_only/arn:aws:iam::aws:policy/ReadOnlyAccess"
-}
-import {
-  to = aws_iam_user_group_membership.admin_user
-  id = "tranos-admin/Admins"
-}
-import {
-  to = aws_iam_user_group_membership.readonly_user
-  id = "tranos-readonly/read_only"
-}
 
 # --- Admins group: full access, protected from deletion ---
 resource "aws_iam_group" "admins" {
