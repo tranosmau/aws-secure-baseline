@@ -79,9 +79,9 @@ Hardening a brand-new AWS account the way a cloud security team would on day one
 | EC2.10, .55–.58, .60 | Interface VPC endpoints cost about $7/month each and there are no workloads. Recommended for production. |
 | S3.9 | CloudTrail already covers management activity; access logging on log buckets adds cost and clutter. |
 
-### Deferred to the networking project
+### Deferred until workloads exist
 
-EC2.6 (VPC flow logs), EC2.15 (subnet public IP assignment) and EC2.172 (VPC Block Public Access) are left failing on purpose as reminders for the next project.
+EC2.6 (VPC flow logs), EC2.15 (subnet public IP assignment) and EC2.172 (VPC Block Public Access) are left failing on purpose. They apply to networks with running workloads, and I'll address them when later projects deploy into a VPC.
 
 ---
 
@@ -166,4 +166,4 @@ Almost everything here is free. Small ongoing costs, covered by account credits:
 
 ## Next project
 
-Network security: VPC design, security groups and network ACLs, VPC flow logs, and the three networking controls deferred above.
+Attacking intentionally vulnerable AWS labs (flaws.cloud, flaws2.cloud and CloudGoat) to learn how attackers abuse misconfigurations, and how each attack can be prevented and detected.
